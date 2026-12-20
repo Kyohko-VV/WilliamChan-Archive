@@ -1,16 +1,9 @@
 ---
+import { announcement, show, film, stage, thanks, gifts, partyTitle as title, partyGallery as gallery } from "../../data/publicGalleries";
 import EventLayout from "../../layouts/EventLayout.astro";
 import EventSection from "../../components/events/EventSection.astro";
 import EventGallery from "../../components/events/EventGallery.astro";
-import { events } from "../../data/events";
 
-const announcement = events.find((entry) => entry.id === "2026-10-08-crazy-party-announcement")!;
-const show = events.find(e => e.id === "2026-11-21-crazy-party-macau")!;
-const film = events.find(e => e.id === "2026-12-11-crazy-party-behind")!;
-const stage = show.additionalSources![0];
-const thanks = "https://weibo.com/6269525799/RsLPugKZ9";
-const gifts = "https://weibo.com/6269525799/Ru64WeOeP";
-const title = "陳偉霆 Crazy Party 瘋狂派對";
 const performanceDate = "2026-11-21";
 const performanceDateTime = `${performanceDate}T19:00:00+08:00`;
 const location = "澳門新濠影滙綜藝館";
@@ -23,32 +16,6 @@ const officialSources = [
   ...(announcement.additionalSources ?? []),
   { label: "陳偉霆本人微博｜CrazyParty 秋招宣講直播", url: "https://weibo.com/1712570933/5352184560748390" },
 ];
-const gallery = [{
-  title: "2026-10-08 官宣圖片",
-  image: announcement.image!,
-  alt: announcement.imageAlt,
-  source: announcement.imageSource!,
-  sourceUrl: announcement.sourceUrl!,
-  sourcePrefix: "圖片來源：",
-}, ...[
-  "紅色舞台燈光下的群舞",
-  "陳偉霆與舞者同台演出",
-  "陳偉霆在鍵盤前演唱",
-  "陳偉霆與舞者的舞台造型",
-].map((alt, i) => ({
-  title: "2026-11-22｜舞台照 " + (i + 1),
-  image: "/events/crazy-party-2026/" + (i + 1) + ".jpg",
-  alt, source: "英皇娱乐--北京", sourceUrl: stage.url,
-})), {
-  title: "2026-11-24｜活動回顧", image: "/events/crazy-party-2026/5.jpg",
-  alt: "彩紙飄落的演出現場與觀眾席", source: "w-Daily", sourceUrl: thanks,
-}, {
-  title: "2026-12-02｜分分鐘想向你匯報（Live 封面）", image: "/events/crazy-party-2026/6.jpg",
-  alt: "粉絲帶來的家鄉紀念品", source: "w-Daily", sourceUrl: gifts,
-}, {
-  title: "2026-12-11｜幕後紀錄封面", image: "/events/crazy-party-2026/7.jpg",
-  alt: "舞台大螢幕上的 Crazy Party 字樣", source: "William威廉陈伟霆", sourceUrl: film.sourceUrl!,
-}];
 ---
 
 <EventLayout

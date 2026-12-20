@@ -1,23 +1,11 @@
 ---
+import { dormGallery as gallery, imageSourceUrl } from "../../data/publicGalleries";
 import EventGallery from "../../components/events/EventGallery.astro";
 import EventSection from "../../components/events/EventSection.astro";
 import EventVideos from "../../components/events/EventVideos.astro";
 import EventLayout from "../../layouts/EventLayout.astro";
 
-const imageUrl = "https://media.williamchanfanpage.com/events/2026-dormitory/events2026-dormitory-01.jpg";
-const imageSourceUrl = "https://weibo.com/3270824053/5335751204278142";
 const videoUrl = "https://youtu.be/Tq86F282O5U?si=G6JT6fcMKc1-S6b2";
-const gallery = [{
-  title: "",
-  image: imageUrl,
-  source: "英皇娛樂－北京（官方微博）",
-  sourceUrl: imageSourceUrl,
-  alt: "《我們的宿舍》節目相關官方宣傳圖片",
-  ariaLabel: "開啟英皇娛樂－北京官方原圖",
-  hideTitle: true,
-  sourcePrefix: "圖片來源：",
-  sourceSuffix: " →",
-}];
 const officialSources = [
   { title: "《我們的宿舍》官方微博", url: "https://weibo.com/8004185272/5335770996937053" },
   { title: "英皇娛樂－北京官方微博", url: imageSourceUrl },

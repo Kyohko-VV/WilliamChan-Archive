@@ -1,3 +1,4 @@
+import { partyGallery, partyTitle, dormGallery, timaGallery } from "./publicGalleries";
 import { mediaItems, normalizeMediaItem, selectPublicMedia, type MediaLibraryItem } from "./mediaLibrary";
 import { works, type Work } from "./works";
 import { brandEditorialEntries, type BrandEditorialEntry } from "./brandEditorial";
@@ -102,7 +103,38 @@ export function buildMediaIndex(manual: MediaLibraryItem[], musicWorks: Work[], 
   return deduplicateMedia([...manual, ...musicMediaItems(musicWorks), ...brandMediaItems(brands)]).map((item) => normalizeMusicAlbum(item, musicWorks));
 }
 
-const aggregatedMedia = buildMediaIndex(mediaItems, works, brandEditorialEntries);
+// Explicitly include published galleries only. Manual restrictions still win in deduplicateMedia.
+const poster = works.find(work => work.id === "aiqingmanman")?.images
+  ?.find(image => image.src.endsWith("/aiqingmanman2026-09-23-01.jpg"));
+const publicPhotos: MediaLibraryItem[] = [
+  ...partyGallery.map(photo => ({
+    album: partyTitle, relatedId: "2026-crazy-party-macau",
+    date: photo.publishedDate, eventDate: "2026-11-21",
+    caption: photo.alt ?? photo.title, url: photo.image,
+    source: photo.source, sourceUrl: photo.sourceUrl,
+  })),
+  ...dormGallery.map(photo => ({
+    album: "《我們的宿舍》宿舍友情 Party", relatedId: "2026-our-dormitory-party",
+    date: "2026-08-25", url: photo.image, caption: photo.alt,
+    source: photo.source, sourceUrl: photo.sourceUrl,
+  })),
+  ...timaGallery.map(photo => ({
+    album: "2026 TIMA 國際音樂大賞", relatedId: "2026-tima",
+    date: "2026-08-23", url: photo.image,
+    source: photo.source, sourceUrl: photo.sourceUrl,
+  })),
+].map(photo => ({
+  ...photo, id: `event:${photo.url}`, visibility: "public", type: "image",
+  category: "Event / Stage", relatedType: "event", thumbnailFit: "contain",
+}));
+if (poster) publicPhotos.push({
+  id: "aiqingmanman-wang-zhicheng", visibility: "public", type: "image",
+  album: "愛情慢慢", category: "Works", relatedType: "work", relatedId: "aiqingmanman",
+  date: poster.publishedDate, url: poster.src, caption: poster.alt,
+  source: poster.source, sourceUrl: poster.sourceUrl, thumbnailFit: "contain",
+});
+
+const aggregatedMedia = buildMediaIndex([...mediaItems, ...publicPhotos], works, brandEditorialEntries);
 export const mediaIndex = import.meta.env.DEV ? aggregatedMedia : [];
 // Filter strictly after dedupe, then explicitly project only public fields.
 export const publicMediaIndex = selectPublicMedia(aggregatedMedia);

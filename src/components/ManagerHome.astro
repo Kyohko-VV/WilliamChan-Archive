@@ -1,20 +1,26 @@
 <a class="manager-home" href="https://kk-kyoto.com/" target="_blank" rel="noopener noreferrer">
-  管理者Home
+  管理者網站｜<span lang="ja">Kyohkoの推し活</span>
 </a>
 
 <style>
   .manager-home {
     display: inline-block;
-    padding: 8px 0;
-    color: inherit;
+    padding: 10px 0;
+    color: #fffaf5;
     font-size: 15px;
     line-height: 1.6;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
+  .manager-home:hover, .manager-home:focus-visible { text-decoration-thickness: 2px; }
 
-  .manager-home:hover,
-  .manager-home:focus-visible {
-    text-decoration-thickness: 2px;
+  @media (min-width: 760px) {
+    :global(.footer-inner):has(> .manager-home) {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      column-gap: 24px;
+    }
+    :global(.footer-inner):has(> .manager-home) > :global(p) { grid-column: 1; }
+    .manager-home { grid-area: 1 / 2; align-self: start; padding: 0 0 10px; }
   }
 </style>
