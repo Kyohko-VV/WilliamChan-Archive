@@ -51,7 +51,6 @@ section a { color: #675f5a; }
 .footer-inner { width: 100%; max-width: 1100px; margin: 0 auto; }
 .site-footer p { margin: 6px 0; font-size: 14px; line-height: 1.55; }
 .site-footer .footer-title { margin-top: 0; color: #f5f1ee; font-weight: 600; }
-.footer-nav { overflow-wrap: anywhere; }
 .footer-copyright { margin-bottom: 0; color: #c6bdb7; }
 
 @media (max-width: 700px) {

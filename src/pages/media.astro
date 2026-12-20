@@ -1,6 +1,6 @@
 ---
 import SeoHead from "../components/SeoHead.astro";
-import FooterSocialLinks from "../components/FooterSocialLinks.astro";
+import ManagerHome from "../components/ManagerHome.astro";
 import { publicMediaIndex } from "../data/mediaIndex";
 import { works } from "../data/works";
 import { brandEditorialEntries } from "../data/brandEditorial";
@@ -89,7 +89,7 @@ function relatedLink(item: typeof items[number]) {
       </section>
       <p id="empty-state" hidden>找不到符合條件的影像資料。</p>
     </main>
-    <footer class="site-footer"><div class="footer-inner"><p>陳偉霆資料庫 · William Chan Archive</p><FooterSocialLinks /><p>非官方粉絲資料庫 · 本站內容僅作資料整理與記錄用途。</p><p>© 2026 William Chan Archive</p></div></footer>
+    <footer class="site-footer"><div class="footer-inner"><p>陳偉霆資料庫 · William Chan Archive</p><ManagerHome /><p>非官方粉絲資料庫 · 本站內容僅作資料整理與記錄用途。</p><p>© 2026 William Chan Archive</p></div></footer>
     <dialog id="lightbox" aria-label="影像預覽">
       <div class="lightbox-content">
         <button id="lightbox-close" type="button" aria-label="關閉預覽">×</button>

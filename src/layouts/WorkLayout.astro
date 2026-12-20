@@ -1,6 +1,6 @@
 ---
 import "../styles/event.css";
-import FooterSocialLinks from "../components/FooterSocialLinks.astro";
+import ManagerHome from "../components/ManagerHome.astro";
 import SeoHead from "../components/SeoHead.astro";
 
 interface Props {
@@ -45,8 +45,7 @@ const { pageTitle, description, date, dateTime, title, category, artist, ogImage
     <footer class="site-footer">
       <div class="footer-inner">
         <p class="footer-title">陳偉霆資料庫 · William Chan Archive</p>
-        <FooterSocialLinks />
-        <p class="footer-nav">Timeline ｜ Works ｜ People &amp; Characters ｜ Sources ｜ <a class="footer-feedback" href="https://lounge.williamchanfanpage.com/feedback">Feedback</a></p>
+        <ManagerHome />
         <p>非官方粉絲資料庫</p>
         <p>本站內容僅作資料整理與記錄用途。</p>
         <p class="footer-copyright">© 2026 William Chan Archive</p>
@@ -54,16 +53,3 @@ const { pageTitle, description, date, dateTime, title, category, artist, ogImage
     </footer>
   </body>
 </html>
-
-<style>
-  .footer-nav .footer-feedback {
-    color: inherit;
-    text-decoration: none;
-    text-underline-offset: 3px;
-  }
-
-  .footer-nav .footer-feedback:hover,
-  .footer-nav .footer-feedback:focus-visible {
-    text-decoration: underline;
-  }
-</style>
