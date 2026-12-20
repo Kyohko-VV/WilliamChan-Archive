@@ -249,6 +249,18 @@ const characterCount = peopleCharacters.filter((entry) => entry.type === "charac
   import { getTaiyoToHoshiBroadcast } from "../utils/taiyoToHoshiBroadcast.js";
   import { getWatashiNoKanpekiNaKekkonBroadcast } from "../utils/watashiNoKanpekiNaKekkonBroadcast.js";
 
+  import { crazyPartyPath } from "../data/crazyParty";
+
+  function todayLinks(event: (typeof events)[number], history = false) {
+    const party = event.href === crazyPartyPath || event.relatedHref === crazyPartyPath;
+    const links = [];
+    if (event.id && (party || (!history && event.todayTitle))) {
+      links.push(`<a class="today-source-link" href="/timeline/${event.date.slice(0, 4)}/#${encodeURIComponent(event.id)}">查看 Timeline 紀錄 →</a>`);
+    }
+    if (party) links.push(`<a class="today-source-link" href="${crazyPartyPath}">查看 Crazy Party 專頁 →</a>`);
+    return links.length ? `<p>${links.join(" · ")}</p>` : "";
+  }
+
   const renderToday = () => {
   const now = new Date();
 
@@ -289,7 +301,7 @@ const characterCount = peopleCharacters.filter((entry) => entry.type === "charac
         <strong>${currentDate}</strong>
         <h3>${event.todayTitle || event.title}</h3>
         ${(event.todayDescription || event.description) ? `<p>${event.todayDescription || event.description}</p>` : ""}
-        ${event.todayTitle && event.id ? `<p><a class="today-source-link" href="/timeline/${event.date.slice(0, 4)}/#${event.id}">查看 Timeline 紀錄 →</a></p>` : ""}
+        ${todayLinks(event)}
         ${event.countdownText && event.countdown ? `<p>公開日：${event.countdown.targetDate}</p>` : ""}
         ${event.countdownText ? `<p><strong>${event.countdownText}</strong></p>` : ""}
         ${event.source && event.sourceUrl ? `<p><a class="today-source-link" href="${event.sourceUrl}" target="_blank" rel="noopener noreferrer">來源：${event.source} →</a></p>` : ""}
@@ -326,6 +338,7 @@ const characterCount = peopleCharacters.filter((entry) => entry.type === "charac
         <strong>${event.date}</strong>
         <h3>${event.title}</h3>
         ${event.description ? `<p>${event.description}</p>` : ""}
+        ${todayLinks(event, true)}
       </article>
     `).join("");
 

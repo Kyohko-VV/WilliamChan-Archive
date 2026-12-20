@@ -1,3 +1,5 @@
+import { crazyPartyPath } from "./crazyParty";
+
 export type WorkCategory = "影視" | "音樂" | "舞台・活動";
 
 export interface WorkSource {
@@ -819,6 +821,13 @@ export const works: Work[] = [
       "taiyo-to-hoshi-japan-premiere-2026-06-25",
       "taiyo-to-hoshi-japan-rebroadcast-2026-08-26",
     ],
+  },
+  {
+    date: "2026.11.21",
+    title: "陳偉霆 Crazy Party 瘋狂派對",
+    category: "舞台・活動",
+    location: "澳門新濠影滙綜藝館",
+    href: crazyPartyPath,
   },
   {
     date: "2026.08.23",
